@@ -23,12 +23,12 @@ import { SectionHeader } from "@/components/ui/section-header";
 /* -------------------------------------------------------------------------- */
 const CLINIC_NAME = "Dr. Anand Patil Skin & Cosmetic Laser Clinic";
 const ADDRESS_LINES = [
-  "Opp. Bus Stand, Latur Main Road",
-  "Ganj Golai, Latur - 413512",
+  "Latur Rd, opp. S.T. Stand",
+  "Chandra Nagar, Sawe Wadi, Latur, Maharashtra 413531",
   "Maharashtra, India",
 ];
 const ADDRESS_ONE_LINE =
-  "Opp. Bus Stand, Latur Main Road, Ganj Golai, Latur - 413512, Maharashtra, India";
+  " Solapur - Latur Rd, opp. S.T. Stand,  Chandra Nagar, Sawe Wadi, Latur -  413531, Maharashtra, India";
 const CLINIC_PHONE = "+91XXXXXXXXXX"; // TODO: replace with the real number
 
 // CONFIRM: landmarks visible near the pin on the map. Edit to match reality.
