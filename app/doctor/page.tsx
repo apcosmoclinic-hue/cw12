@@ -352,7 +352,7 @@ export default function DoctorPage() {
                       Consulting at Ganj Golai, Latur
                     </p>
                     <p className="mt-1 text-sm text-slate-500">
-                      Dr. Anand Patil Skin & Cosmetic Laser Clinic
+                      	Dr Anand Patil Skin Care Center
                     </p>
                   </li>
                 </ol>

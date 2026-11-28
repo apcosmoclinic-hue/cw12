@@ -4,7 +4,6 @@ import {
   Armchair,
   Clock,
   DoorOpen,
-  Mail,
   MapPin,
   Navigation,
   Phone,
@@ -38,7 +37,7 @@ import { SITE_CONFIG } from "@/data/site-config";
 export const metadata = buildMetadata({
   title: "About the Clinic",
   description:
-    "Information about Dr. Anand Patil Skin & Cosmetic Laser Clinic at Ganj Golai, Latur: location, facilities, clinic hours and contact details.",
+    "Information about 	Dr Anand Patil Skin Care Center at Ganj Golai, Latur: location, facilities, clinic hours and contact details.",
   path: "/about-clinic",
 });
 
@@ -584,15 +583,6 @@ export default function AboutClinicPage() {
                   >
                     <Phone className="h-4 w-4 text-[#24676D]" aria-hidden="true" />
                     {SITE_CONFIG.contact.phonePrimary}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="inline-flex min-h-[44px] items-center gap-3 break-all text-[#334D60] transition-colors hover:text-[#112638] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24676D]"
-                  >
-                    <Mail className="h-4 w-4 shrink-0 text-[#24676D]" aria-hidden="true" />
-                    {SITE_CONFIG.contact.email}
                   </a>
                 </li>
               </ul>

@@ -37,7 +37,7 @@ const DOCTOR = {
   qualification: "MBBS, M.D. (Dermatology, Venereology & Leprosy)",
   registration: "Maharashtra Medical Council Reg. No. XXXXX", // <-- put real number
   photo: "/images/doctor/dr-anand-patil.jpg",
-  clinic: "Dr. Anand Patil Skin & Cosmetic Laser Clinic",
+  clinic: "	Dr Anand Patil Skin Care Center",
   address: "Solapur - Latur Rd, opp. S.T. Stand, Chandra Nagar, Sawe Wadi, Latur, Maharashtra 413531",
   timings: "Mon – Sat: 10:00 AM – 9:00 PM · Sunday closed",
 };
@@ -46,7 +46,7 @@ const DOCTOR = {
 const CLINIC_PHOTOS = [
   {
     src: "/images/clinic/consultation-room.jpg",
-    alt: "Consultation room at Dr. Anand Patil Skin & Cosmetic Laser Clinic, Latur",
+    alt: "Consultation room at 	Dr Anand Patil Skin Care Center, Latur",
     caption: "Consultation room",
   },
   {

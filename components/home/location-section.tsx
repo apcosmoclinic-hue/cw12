@@ -21,7 +21,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 /* -------------------------------------------------------------------------- */
 /*  CONFIG - verify every value with the clinic before publishing             */
 /* -------------------------------------------------------------------------- */
-const CLINIC_NAME = "Dr. Anand Patil Skin & Cosmetic Laser Clinic";
+const CLINIC_NAME = "	Dr Anand Patil Skin Care Center";
 const ADDRESS_LINES = [
   "Latur Rd, opp. S.T. Stand",
   "Chandra Nagar, Sawe Wadi, Latur, Maharashtra 413531",

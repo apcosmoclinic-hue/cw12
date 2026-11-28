@@ -62,7 +62,7 @@ const CLINIC_FACTS = {
   /** Confirmed full address. */
   address: "",
   /** Carried over from the existing site — pending clinic confirmation. */
-  hours: "11:00 AM – 6:00 PM",
+  hours: "10:00 AM – 9:00 PM",
   closedDay: "Sunday closed",
 };
 
@@ -70,7 +70,7 @@ const HERO_MEDIA = {
   poster: "/media/clinic-hero-poster.jpg",
   webm: "/media/clinic-hero.webm",
   mp4: "/media/clinic-hero.mp4",
-  alt: "Reception and consultation room of Dr. Anand Patil Skin & Cosmetic Laser Clinic, Latur",
+  alt: "Reception and consultation room of 	Dr Anand Patil Skin Care Center, Latur",
 };
 
 const STEPS = [

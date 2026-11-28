@@ -18,7 +18,7 @@ import { buildMetadata } from "@/lib/seo";
 import { Hero, ConsultationSteps } from "@/components/home/hero";
 
 export const metadata = buildMetadata({
-  title: "Dr. Anand Patil Skin & Cosmetic Laser Clinic | Best Dermatologist in Latur",
+  title: "	Dr Anand Patil Skin Care Center | Best Dermatologist in Latur",
   description:
     "Latur's trusted skin, hair & laser clinic led by Dr. Anand Patil (D.V.D Dermatology). 24+ years of experience in acne, pigmentation, hair loss, laser & cosmetic dermatology.",
   path: "/",

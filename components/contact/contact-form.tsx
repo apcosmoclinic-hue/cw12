@@ -1,128 +1,208 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useForm } from "react-hook-form";
-import { motion } from "framer-motion";
-import { Send, CheckCircle2 } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { CheckCircle2, Send } from "lucide-react";
 import { TREATMENTS } from "@/data/treatments";
 
 interface FormValues {
   name: string;
   phone: string;
-  email: string;
   treatment: string;
   message: string;
 }
 
+const labelClass =
+  "mb-1.5 block text-sm font-medium text-[var(--color-ink)]";
+
+const fieldClass =
+  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm transition-colors focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20";
+
+const errorClass = "mt-1.5 text-xs text-[var(--color-emergency)]";
+
 export function ContactForm() {
+  const id = useId();
+  const reduceMotion = useReducedMotion();
+  const [submitted, setSubmitted] = useState(false);
+
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<FormValues>();
-  const [submitted, setSubmitted] = useState(false);
+  } = useForm<FormValues>({
+    defaultValues: {
+      name: "",
+      phone: "",
+      treatment: "",
+      message: "",
+    },
+  });
 
   async function onSubmit() {
-    // Simulated submission — connect to your backend/email service here.
-    await new Promise((resolve) => setTimeout(resolve, 900));
+    // Demo only. Connect this handler to your appointment service before going live.
+    await new Promise<void>((resolve) => setTimeout(resolve, 900));
     setSubmitted(true);
-    reset();
-    setTimeout(() => setSubmitted(false), 5000);
   }
 
   return (
-    <div className="rounded-3xl bg-white border border-slate-100 shadow-[var(--shadow-soft)] p-8">
-      <h3 className="font-display text-2xl font-semibold text-[var(--color-ink)]">Book an Appointment</h3>
-      <p className="mt-2 text-sm text-[var(--color-muted)]">Fill in your details and our team will call you back to confirm a time.</p>
+    <div className="rounded-3xl border border-slate-100 bg-white p-5 shadow-[var(--shadow-soft)] sm:p-8">
+      <h3 className="font-display text-2xl font-semibold text-[var(--color-ink)]">
+        Appointment Request
+      </h3>
+      <p className="mt-2 text-sm text-[var(--color-muted)]">
+        Enter your name, phone number, and reason for visiting.
+      </p>
 
       {submitted ? (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-8 flex flex-col items-center justify-center rounded-2xl bg-[var(--color-bg-light)] py-14 text-center"
+          className="mt-8 flex flex-col items-center rounded-2xl bg-[var(--color-bg-light)] px-5 py-10 text-center"
         >
-          <CheckCircle2 className="h-10 w-10 text-[var(--color-accent)]" />
-          <p className="mt-4 font-semibold text-[var(--color-ink)]">Request received!</p>
-          <p className="mt-1 text-sm text-[var(--color-muted)]">Our team will call you shortly to confirm your appointment.</p>
+          <CheckCircle2
+            aria-hidden="true"
+            className="h-10 w-10 text-[var(--color-accent)]"
+          />
+          <div role="status">
+            <p className="mt-4 font-semibold text-[var(--color-ink)]">
+              Demo submission complete
+            </p>
+            <p className="mt-1 text-sm text-[var(--color-muted)]">
+              To request an appointment, call or WhatsApp the clinic using the
+              contact details on this page.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="mt-5 rounded-md px-3 py-2 text-sm font-semibold text-[var(--color-ink)] underline underline-offset-4"
+            onClick={() => {
+              reset();
+              setSubmitted(false);
+            }}
+          >
+            Start over
+          </button>
         </motion.div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="mt-8 space-y-5"
+          aria-busy={isSubmitting}
+        >
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">Full Name</label>
+            <label htmlFor={`${id}-name`} className={labelClass}>
+              Full Name
+            </label>
             <input
-              id="name"
+              {...register("name", {
+                required: "Please enter your name",
+                setValueAs: (value: string) => value.trim(),
+              })}
+              id={`${id}-name`}
               type="text"
-              {...register("name", { required: "Please enter your name" })}
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all"
+              autoComplete="name"
+              aria-required="true"
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? `${id}-name-error` : undefined}
+              className={fieldClass}
               placeholder="Your full name"
             />
-            {errors.name && <p className="mt-1.5 text-xs text-[var(--color-emergency)]">{errors.name.message}</p>}
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-5">
-            <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">Phone Number</label>
-              <input
-                id="phone"
-                type="tel"
-                {...register("phone", {
-                  required: "Please enter your phone number",
-                  pattern: { value: /^[0-9+\s-]{10,15}$/, message: "Enter a valid phone number" },
-                })}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all"
-                placeholder="+91 98765 43210"
-              />
-              {errors.phone && <p className="mt-1.5 text-xs text-[var(--color-emergency)]">{errors.phone.message}</p>}
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">Email (Optional)</label>
-              <input
-                id="email"
-                type="email"
-                {...register("email", { pattern: { value: /^\S+@\S+\.\S+$/, message: "Enter a valid email" } })}
-                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all"
-                placeholder="you@example.com"
-              />
-              {errors.email && <p className="mt-1.5 text-xs text-[var(--color-emergency)]">{errors.email.message}</p>}
-            </div>
+            {errors.name && (
+              <p id={`${id}-name-error`} role="alert" className={errorClass}>
+                {errors.name.message}
+              </p>
+            )}
           </div>
 
           <div>
-            <label htmlFor="treatment" className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">Concern / Treatment</label>
+            <label htmlFor={`${id}-phone`} className={labelClass}>
+              Phone Number
+            </label>
+            <input
+              {...register("phone", {
+                required: "Please enter your phone number",
+                setValueAs: (value: string) => value.trim(),
+                validate: (value) =>
+                  /^\+?\d{10,15}$/.test(value.replace(/[\s-]/g, "")) ||
+                  "Enter a valid phone number with 10 to 15 digits",
+              })}
+              id={`${id}-phone`}
+              type="tel"
+              autoComplete="tel"
+              aria-required="true"
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? `${id}-phone-error` : undefined}
+              className={fieldClass}
+              placeholder="+91 98765 43210"
+            />
+            {errors.phone && (
+              <p id={`${id}-phone-error`} role="alert" className={errorClass}>
+                {errors.phone.message}
+              </p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor={`${id}-treatment`} className={labelClass}>
+              Concern / Treatment
+            </label>
             <select
-              id="treatment"
-              {...register("treatment", { required: "Please select a concern" })}
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all bg-white"
-              defaultValue=""
+              {...register("treatment", {
+                required: "Please select a concern",
+              })}
+              id={`${id}-treatment`}
+              aria-required="true"
+              aria-invalid={Boolean(errors.treatment)}
+              aria-describedby={
+                errors.treatment ? `${id}-treatment-error` : undefined
+              }
+              className={fieldClass}
             >
-              <option value="" disabled>Select a concern</option>
-              {TREATMENTS.map((t) => (
-                <option key={t.slug} value={t.shortName}>{t.shortName}</option>
+              <option value="" disabled>
+                Select a concern
+              </option>
+              {TREATMENTS.map((treatment) => (
+                <option key={treatment.slug} value={treatment.shortName}>
+                  {treatment.shortName}
+                </option>
               ))}
-              <option value="General Consultation">General Consultation</option>
+              <option value="General Consultation">
+                General Consultation
+              </option>
             </select>
-            {errors.treatment && <p className="mt-1.5 text-xs text-[var(--color-emergency)]">{errors.treatment.message}</p>}
+            {errors.treatment && (
+              <p
+                id={`${id}-treatment-error`}
+                role="alert"
+                className={errorClass}
+              >
+                {errors.treatment.message}
+              </p>
+            )}
           </div>
 
           <div>
-            <label htmlFor="message" className="block text-sm font-medium text-[var(--color-ink)] mb-1.5">Message (Optional)</label>
+            <label htmlFor={`${id}-message`} className={labelClass}>
+              Message (Optional)
+            </label>
             <textarea
-              id="message"
-              rows={4}
               {...register("message")}
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]/20 transition-all resize-none"
-              placeholder="Tell us a bit about your concern..."
+              id={`${id}-message`}
+              rows={4}
+              className={`${fieldClass} resize-y`}
+              placeholder="Enter a brief note"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2 rounded-full bg-gradient-clinic py-3.5 text-sm font-semibold text-white shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-lifted)] transition-all disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-clinic px-4 py-3.5 text-sm font-semibold text-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-lifted)] disabled:opacity-60"
           >
-            <Send className="h-4 w-4" />
-            {isSubmitting ? "Sending..." : "Send Appointment Request"}
+            <Send aria-hidden="true" className="h-4 w-4" />
+            {isSubmitting ? "Processing..." : "Submit Demo Request"}
           </button>
         </form>
       )}

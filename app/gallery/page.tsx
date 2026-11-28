@@ -21,7 +21,7 @@ type GalleryImage = {
 const ADDRESS = "Solapur - Latur Rd, opp. S.T. Stand, Chandra Nagar, Sawe Wadi, Latur, Maharashtra 413531";
 const PHONE = "+91 8275373964";
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  "Dr. Anand Patil Skin & Cosmetic Laser Clinic, Ganj Golai, Latur",
+  "	Dr Anand Patil Skin Care Center, Ganj Golai, Latur",
 )}`;
 
 const focusRing =

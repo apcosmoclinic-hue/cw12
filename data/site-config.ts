@@ -1,5 +1,5 @@
 export const SITE_CONFIG = {
-  name: "Dr. Anand Patil Skin & Cosmetic Laser Clinic",
+  name: "	Dr Anand Patil Skin Care Center",
   shortName: "Dr. Anand Patil Skin Clinic",
   tagline: "Healthy Skin, Confident You",
   description:
@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
     phoneSecondary: "+91 90497 79611",
     phoneSecondaryRaw: "+919049779611",
     whatsapp: "919766996651",
-    email: "care@dranandpatilskinclinic.in",
+    // email: "care@dranandpatilskinclinic.in",
   },
 
   address: {

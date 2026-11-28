@@ -1,6 +1,6 @@
-# Dr. Anand Patil Skin & Cosmetic Laser Clinic — Website
+# 	Dr Anand Patil Skin Care Center — Website
 
-Premium, production-ready dermatology clinic website for Dr. Anand Patil Skin & Cosmetic Laser Clinic, Ganj Golai, Latur, Maharashtra.
+Premium, production-ready dermatology clinic website for Dr Anand Patil Skin Care Center, Ganj Golai, Latur, Maharashtra.
 
 ## Tech Stack
 - Next.js 15+ (App Router) / TypeScript

@@ -9,7 +9,7 @@ import { TESTIMONIALS } from "@/data/testimonials";
 
 export const metadata = buildMetadata({
   title: "Patient Testimonials",
-  description: "Read what patients say about their experience at Dr. Anand Patil Skin & Cosmetic Laser Clinic, Latur.",
+  description: "Read what patients say about their experience at 	Dr Anand Patil Skin Care Center, Latur.",
   path: "/testimonials",
 });
 

@@ -52,10 +52,10 @@ const FACTS = {
   registration: "",
   /** Memberships only if documented (e.g. a society certificate). */
   memberships: [] as string[],
-  practice: "Dr. Anand Patil Skin & Cosmetic Laser Clinic",
+  practice: "	Dr Anand Patil Skin Care Center",
   location: "Latur, Maharashtra",
   /** Existing site values — pending clinic confirmation. */
-  hours: "11:00 AM – 6:00 PM · Sunday closed",
+  hours: "10:00 AM – 9:00 PM · Sunday closed",
 };
 
 const focusRing =

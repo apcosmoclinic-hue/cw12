@@ -26,7 +26,7 @@ const INFO = [
       "Consultations begin with a clinical assessment of the patient's skin or hair concern.",
     image: {
       src: "/images/clinic/consultation-room.jpg",
-      alt: "Consultation room at Dr. Anand Patil Skin & Cosmetic Laser Clinic",
+      alt: "Consultation room at 	Dr Anand Patil Skin Care Center",
       caption: "Consultation room",
     },
   },
@@ -74,7 +74,7 @@ export function WhyChooseUs() {
         <SectionHeader
           eyebrow="Clinic Information"
           title="Consultations and facilities at the clinic"
-          description="Factual information about the consultations and in-house facilities available at Dr. Anand Patil Skin & Cosmetic Laser Clinic, Latur."
+          description="Factual information about the consultations and in-house facilities available at 	Dr Anand Patil Skin Care Center, Latur."
         />
 
         <ul className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
