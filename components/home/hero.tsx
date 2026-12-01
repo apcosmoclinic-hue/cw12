@@ -26,7 +26,7 @@
  * patient images or doctor photograph. Footage must show no identifiable patients.
  */
 
-import Image from "next/image";
+// import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -137,153 +137,68 @@ function StaticScene() {
 }
 
 function HeroMedia({ className = "" }: { className?: string }) {
-  const [canAnimate, setCanAnimate] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const [posterOk, setPosterOk] = useState(true);
-  const [paused, setPaused] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
-    const wide = window.matchMedia("(min-width: 1024px)");
-    const calm = window.matchMedia("(prefers-reduced-motion: no-preference)");
-
-    const evaluate = () => {
-      const conn = (navigator as Navigator & { connection?: NetworkInfo }).connection;
-      const constrained =
-        !!conn?.saveData ||
-        ["slow-2g", "2g", "3g"].includes(conn?.effectiveType ?? "");
-      const ok = wide.matches && calm.matches && !constrained;
-      setCanAnimate(ok);
-      if (!ok) {
-        setVideoReady(false);
-        setPaused(false);
-      }
-    };
-
-    evaluate();
-    wide.addEventListener("change", evaluate);
-    calm.addEventListener("change", evaluate);
-    return () => {
-      wide.removeEventListener("change", evaluate);
-      calm.removeEventListener("change", evaluate);
-    };
+    const video = videoRef.current;
+    if (
+      video &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      void video.play().catch(() => {
+        // The Play button is available if the browser blocks autoplay.
+      });
+    }
   }, []);
 
-  const mode: Mode = !canAnimate ? "still" : videoFailed ? "pushin" : "video";
+  async function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
 
-  useEffect(() => {
-    const v = videoRef.current;
-    if (mode !== "video" || !v) return;
-    if (paused) {
-      v.pause();
+    if (video.paused) {
+      await video.play().catch(() => {
+        // Leave the Play button available for another attempt.
+      });
     } else {
-      v.play().catch(() => setVideoFailed(true));
+      video.pause();
     }
-  }, [mode, paused]);
-
-  const showControl = mode === "pushin" || (mode === "video" && videoReady);
+  }
 
   return (
     <div className={`overflow-hidden bg-[#102832] ${className}`}>
-      <style>{`
-        @keyframes hero-push { from { transform: scale(1); } to { transform: scale(1.09); } }
-        .hero-pushin { transform-origin: 72% 55%; animation: hero-push 28s ease-out forwards; }
-        .hero-paused { animation-play-state: paused; }
-        @media (prefers-reduced-motion: reduce) { .hero-pushin { animation: none; } }
-      `}</style>
+      <video
+        ref={videoRef}
+        aria-hidden="true"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        onPlaying={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        className="absolute inset-0 h-full w-full object-cover object-[72%_50%]"
+      >
+        <source src={HERO_MEDIA.webm} type="video/webm" />
+        <source src={HERO_MEDIA.mp4} type="video/mp4" />
+      </video>
 
-      {/* 1 — built-in fallback (visible only if the poster file is missing) */}
-      <StaticScene />
-
-      {/* 2 — poster: rendered from first paint, stays under the video */}
-      {posterOk && (
-        <Image
-          src={HERO_MEDIA.poster}
-          alt={HERO_MEDIA.alt}
-          fill
-          priority
-          quality={80}
-          sizes="100vw"
-          onError={() => setPosterOk(false)}
-          className={`object-cover object-[72%_50%] ${
-            mode === "pushin" ? "hero-pushin" : ""
-          } ${mode === "pushin" && paused ? "hero-paused" : ""}`}
-        />
-      )}
-
-      {/* 3 — video (desktop, motion allowed, no data-saver) */}
-      {mode === "video" && (
-        <video
-          ref={videoRef}
-          aria-hidden="true"
-          tabIndex={-1}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={HERO_MEDIA.poster}
-          onPlaying={() => setVideoReady(true)}
-          className={`absolute inset-0 h-full w-full object-cover object-[72%_50%] transition-opacity duration-1000 ${
-            videoReady ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <source src={HERO_MEDIA.webm} type="video/webm" />
-          <source
-            src={HERO_MEDIA.mp4}
-            type="video/mp4"
-            onError={() => setVideoFailed(true)}
-          />
-        </video>
-      )}
-
-      {/* 4 — ink overlays */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-[#102832] to-transparent lg:hidden"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(16,40,50,0.95) 0%, rgba(16,40,50,0.80) 30%, rgba(16,40,50,0.30) 58%, rgba(16,40,50,0) 80%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5"
-        style={{
-          background:
-            "linear-gradient(0deg, rgba(16,40,50,1) 0%, rgba(16,40,50,0.55) 45%, rgba(16,40,50,0) 100%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 hidden h-40 lg:block"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(16,40,50,0.75) 0%, rgba(16,40,50,0) 100%)",
-        }}
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102832] via-transparent to-[#102832]/40 lg:bg-gradient-to-r lg:from-[#102832] lg:via-[#102832]/40 lg:to-transparent"
       />
 
-      {/* 5 — discreet pause control */}
-      {showControl && (
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          className={`absolute bottom-5 right-5 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#F5F2EC]/25 bg-[#102832]/60 px-4 text-xs font-medium tracking-wide text-[#F5F2EC] backdrop-blur transition-colors hover:bg-[#102832]/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ABCCC1] lg:bottom-6 lg:right-10 ${sans}`}
-        >
-          {paused ? (
-            <Play className="h-3.5 w-3.5" aria-hidden="true" />
-          ) : (
-            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-          )}
-          {paused ? "Play background" : "Pause background"}
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={togglePlayback}
+        className={`absolute bottom-5 right-5 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/25 bg-[#102832]/75 px-4 text-xs font-medium text-white ${focusRing}`}
+      >
+        {isPlaying ? (
+          <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <Play className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+        {isPlaying ? "Pause video" : "Play video"}
+      </button>
     </div>
   );
 }
