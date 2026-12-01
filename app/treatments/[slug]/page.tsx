@@ -38,7 +38,7 @@ const DOCTOR = {
   registration: "Maharashtra Medical Council Reg. No. XXXXX", // <-- put real number
   photo: "/images/doctor/dr-anand-patil.jpg",
   clinic: "	Dr Anand Patil Skin Care Center",
-  address: "Solapur - Latur Rd, opp. S.T. Stand, Chandra Nagar, Sawe Wadi, Latur, Maharashtra 413531",
+  address: "Opp. S.T. Stand , Main Road Latur, 413531",
   timings: "Mon – Sat: 10:00 AM – 9:00 PM · Sunday closed",
 };
 

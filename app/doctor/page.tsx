@@ -486,8 +486,7 @@ export default function DoctorPage() {
               <p>
                 Dr. Anand Patil is a dermatologist with an MBBS and a D.V.D.
                 (Dermatology, Venereology & Leprosy). He sees patients with
-                skin, hair and nail concerns at Dr. Anand Patil Skin &
-                Cosmetic Laser Clinic, Ganj Golai, Latur.
+                skin, hair and nail concerns at Dr. Anand Patil Skin care center, Ganj Golai, Latur.
               </p>
               <p>
                 Consultations cover medical dermatology, cosmetic dermatology,

@@ -16,8 +16,8 @@ export const SITE_CONFIG = {
   },
 
   contact: {
-    phonePrimary: "+91 8275373964",
-    phonePrimaryRaw: "+918275373964",
+    phonePrimary: "02382 251227",
+    phonePrimaryRaw: "8275374164",
     phoneLandline: "02382 251227",
     phoneLandlineRaw: "+912382251227",
     phoneSecondary: "+91 90497 79611",
@@ -27,13 +27,13 @@ export const SITE_CONFIG = {
   },
 
   address: {
-    line1: "Solapur - Latur Rd, opp. S.T. Stand, Chandra Nagar",
-    line2: "Sawe Wadi",
+    line1: "Opp. S.T. Stand ,",
+    line2: "Main Road",
     city: "Latur",
     state: "Maharashtra",
     pincode: "413531",
     country: "India",
-    full: "Solapur - Latur Rd, opp. S.T. Stand, Chandra Nagar,, Sawe Wadi, Latur - 413531, Maharashtra, India",
+    full: "Opp. S.T. Stand , Main Road Latur, 413531",
     mapEmbedUrl:
       "https://www.google.com/maps?q=Dr+Anand+Patil+Skin+Clinic+Ganj+Golai+Latur&output=embed",
     mapLinkUrl: "https://maps.app.goo.gl/Kx7q4v2yQ9wS8sVc9",

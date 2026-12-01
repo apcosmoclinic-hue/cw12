@@ -77,7 +77,7 @@ export function Header() {
                   transparent ? "text-white/70" : "text-[var(--color-muted)]"
                 )}
               >
-                Skin &amp; Cosmetic Laser Clinic
+                Skin Care Center
               </p>
             </div>
           </Link>

@@ -117,7 +117,7 @@ export function GalleryTeaser() {
             </h2>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
               Views of the premises and facilities at Dr. Anand Patil Skin &amp;
-              Cosmetic Laser Clinic, Latur.
+              Skin Care Center, Latur.
             </p>
           </div>
 

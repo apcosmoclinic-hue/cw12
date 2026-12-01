@@ -18,8 +18,8 @@ type GalleryImage = {
   caption?: string;
 };
 
-const ADDRESS = "Solapur - Latur Rd, opp. S.T. Stand, Chandra Nagar, Sawe Wadi, Latur, Maharashtra 413531";
-const PHONE = "+91 8275373964";
+const ADDRESS = " Opp. S.T. Stand , Main Road Latur, 413531";
+const PHONE = "02382 251227";
 const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   "	Dr Anand Patil Skin Care Center, Ganj Golai, Latur",
 )}`;
@@ -294,7 +294,7 @@ export default function GalleryPage() {
                   <Phone aria-hidden="true" className="h-5 w-5 text-[#006C8C]" /> Phone
                 </dt>
                 <dd className="mt-2 text-sm text-[#4B626E]">
-                  <a href="tel:+918275373964" className={`rounded-sm underline underline-offset-4 ${focusRing}`}>{PHONE}</a>
+                  <a href="tel:02382 251227" className={`rounded-sm underline underline-offset-4 ${focusRing}`}>{PHONE}</a>
                 </dd>
               </div>
             </dl>

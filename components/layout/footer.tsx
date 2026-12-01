@@ -114,22 +114,14 @@ export function Footer() {
               </li>
 
               <li className="flex items-start gap-3">
-                <Phone aria-hidden="true" className={contactIconClass} />
-                <div className="flex flex-col items-start gap-1">
-                  <a
-                    href={`tel:${SITE_CONFIG.contact.phonePrimaryRaw}`}
-                    className={linkClass}
-                  >
-                    {SITE_CONFIG.contact.phonePrimary}
-                  </a>
-                  <a
-                    href={`tel:${SITE_CONFIG.contact.phoneLandlineRaw}`}
-                    className={linkClass}
-                  >
-                    {SITE_CONFIG.contact.phoneLandline}
-                  </a>
-                </div>
-              </li>
+  <Phone aria-hidden="true" className={contactIconClass} />
+  <a
+    href={`tel:${SITE_CONFIG.contact.phoneLandlineRaw}`}
+    className={linkClass}
+  >
+    {SITE_CONFIG.contact.phoneLandline}
+  </a>
+</li>
 
               <li className="flex items-start gap-3">
                 <Clock aria-hidden="true" className={contactIconClass} />

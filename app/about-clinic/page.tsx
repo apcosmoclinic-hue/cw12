@@ -359,7 +359,7 @@ export default function AboutClinicPage() {
 
             <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600 sm:text-lg">
               <p>
-                Dr. Anand Patil Skin &amp; Cosmetic Laser Clinic is a dermatology
+                Dr. Anand Patil Skin care center is a dermatology
                 clinic at Ganj Golai, Latur, opposite the bus stand. Consultations
                 for skin and hair concerns are given by Dr. Anand Patil.
               </p>

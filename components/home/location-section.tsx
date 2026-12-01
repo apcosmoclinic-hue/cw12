@@ -28,7 +28,7 @@ const ADDRESS_LINES = [
   "Maharashtra, India",
 ];
 const ADDRESS_ONE_LINE =
-  " Solapur - Latur Rd, opp. S.T. Stand,  Chandra Nagar, Sawe Wadi, Latur -  413531, Maharashtra, India";
+  " Opp. S.T. Stand , Main Road Latur, 413531";
 const CLINIC_PHONE = "+91XXXXXXXXXX"; // TODO: replace with the real number
 
 // CONFIRM: landmarks visible near the pin on the map. Edit to match reality.
